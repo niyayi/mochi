@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Mochi 💚</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="game-container">
+
+    <header>
+        <p class="top-label">♡ A LITTLE WORLD FOR TWO ♡</p>
+        <h1>MOCHI'S WORLD</h1>
+        <p class="subtitle">your tiny pocket dinosaur</p>
+    </header>
+
+    <section class="dino-area">
+        <p class="pixel-label">MOCHI.EXE</p>
+        <img id="mochi" src="images/mochi_idle.png" alt="Mochi the dinosaur">
+        <p id="status">Mochi is happy you're here ♡</p>
+    </section>
+
+    <section class="message-area">
+        <p class="message-label">MOCHI SAYS...</p>
+        <h2 id="message">I've been waiting for you!</h2>
+    </section>
+
+    <section class="checkin">
+        <h2>First things first! ♡</h2>
+        <p>Have you taken care of yourself today?</p>
+
+        <div class="reminder">
+            <h3>🍓 Have you eaten something?</h3>
+            <button class="answer" id="ateYes">Yes, I have!</button>
+            <button class="answer secondary" id="ateNo">Not yet!</button>
+            <p id="foodResponse"></p>
+        </div>
+
+        <div class="reminder">
+            <h3>💧 Have you had some water?</h3>
+            <button class="answer" id="waterYes">Yes, I have!</button>
+            <button class="answer secondary" id="waterNo">Not yet!</button>
+            <p id="waterResponse"></p>
+        </div>
+    </section>
+
+    <section class="actions">
+        <button id="loveButton">♡ Send love</button>
+        <button id="feedButton">🍎 Give apple</button>
+        <button id="surpriseButton">✨ Surprise me</button>
+        <button id="sleepButton">☾ Nap time</button>
+    </section>
+
+    <section class="arcade-intro">
+        <p>BORED? MOCHI WANTS TO PLAY!</p>
+        <button id="openArcade">🎮 PLAY WITH MOCHI</button>
+    </section>
+
+    <section id="arcade" class="arcade" hidden>
+        <div class="arcade-heading">
+            <p class="message-label">MOCHI'S LITTLE ARCADE</p>
+            <h2>LET'S PLAY! 🎮</h2>
+            <button id="closeArcade" class="secondary">← Back to Mochi</button>
+        </div>
+
+        <div class="game-tabs">
+            <button class="game-tab active" data-game="hearts">💗 Hearts</button>
+            <button class="game-tab" data-game="memory">🧠 Memory</button>
+            <button class="game-tab" data-game="dash">🦖 Dino Dash</button>
+        </div>
+
+        <div class="game-panel" id="heartsGame">
+            <h2>Catch the Hearts!</h2>
+            <p>Click as many hearts as you can before time runs out!</p>
+            <p class="game-score">
+                Score: <span id="heartScore">0</span>
+                | Time: <span id="heartTime">20</span>s
+            </p>
+            <div id="heartArena" class="heart-arena">
+                <p id="heartHint">Press start when you're ready!</p>
+            </div>
+            <button id="startHearts">Start game ♡</button>
+            <p id="heartResult" class="game-result"></p>
+        </div>
+
+        <div class="game-panel" id="memoryGame" hidden>
+            <h2>Memory Match</h2>
+            <p>Find all four matching pairs!</p>
+            <p class="game-score">
+                Moves: <span id="memoryMoves">0</span>
+            </p>
+            <div id="memoryBoard" class="memory-board"></div>
+            <button id="startMemory">Shuffle and restart</button>
+            <p id="memoryResult" class="game-result"></p>
+        </div>
+
+        <div class="game-panel" id="dashGame" hidden>
+            <h2>🦖 DINO DASH</h2>
+            <p>Help Mochi dodge obstacles and collect hearts!</p>
+
+            <p class="game-score">
+                Score: <span id="dashScore">0</span>
+                | Best: <span id="dashBest">0</span>
+            </p>
+
+            <canvas id="dashCanvas" width="600" height="230"></canvas>
+
+            <p id="dashMessage" class="game-result">Ready to run?</p>
+
+            <button id="startDash">▶ Start running</button>
+            <p class="dash-instructions">SPACE / ↑ / TAP TO JUMP</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>made with lots of love ♡</p>
+        <p class="footer-small">Mochi will always be here for you.</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

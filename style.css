@@ -1,0 +1,389 @@
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f6efd9;
+    color: #315b38;
+    font-family: 'VT323', monospace;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 950px;
+    padding: 30px;
+    background: #fffaf0;
+    border: 4px solid #315b38;
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 #c9bd9d;
+    text-align: center;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "header header"
+        "dino checkin"
+        "message checkin"
+        "actions actions"
+        "arcadeintro arcadeintro"
+        "arcade arcade"
+        "footer footer";
+    gap: 20px;
+}
+
+header {
+    grid-area: header;
+}
+
+.top-label {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: #a17b72;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin: 10px 0 0;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #8b9870;
+}
+
+.dino-area {
+    grid-area: dino;
+    margin: 0;
+    padding: 20px 10px;
+    background: #e8edcf;
+    border: 3px dashed #9aab78;
+    border-radius: 12px;
+}
+
+.pixel-label {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+#mochi {
+    display: block;
+    width: 100%;
+    max-width: 245px;
+    height: 245px;
+    object-fit: contain;
+    margin: 5px auto;
+    image-rendering: pixelated;
+    animation: float 2.5s ease-in-out infinite;
+    transition: opacity 0.25s ease;
+}
+
+#mochi.changing {
+    opacity: 0;
+}
+
+#status {
+    font-size: 19px;
+    color: #71865b;
+}
+
+.message-area {
+    grid-area: message;
+    padding: 15px 10px;
+    background: #f8f1dc;
+    border-radius: 8px;
+    border: 2px solid #d8d0b5;
+}
+
+.message-label {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #a17b72;
+}
+
+h2 {
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.checkin {
+    grid-area: checkin;
+    margin: 0;
+    padding: 15px;
+    background: #f5f0df;
+    border-radius: 12px;
+    border: 2px solid #d8d0b5;
+}
+
+.checkin > p {
+    font-size: 19px;
+}
+
+.reminder {
+    background: #f8f1dc;
+    padding: 15px 10px;
+    margin-top: 15px;
+    border: 2px solid #d8d0b5;
+    border-radius: 9px;
+}
+
+.reminder h3 {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+button {
+    padding: 12px 10px;
+    margin: 4px;
+    background: #dce8c0;
+    color: #315b38;
+    border: 2px solid #315b38;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 19px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+button:hover {
+    background: #bcd49a;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+.secondary {
+    background: #fffaf0;
+}
+
+.reminder p {
+    font-size: 19px;
+    color: #71865b;
+}
+
+.actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.arcade-intro {
+    grid-area: arcadeintro;
+    padding: 18px;
+    background: #e8edcf;
+    border: 2px dashed #9aab78;
+    border-radius: 10px;
+}
+
+.arcade-intro p {
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+#openArcade {
+    background: #c8dda7;
+    font-size: 23px;
+    padding: 14px 25px;
+}
+
+.arcade {
+    grid-area: arcade;
+    padding: 20px;
+    background: #f8f1dc;
+    border: 3px solid #d8d0b5;
+    border-radius: 12px;
+}
+
+.arcade-heading h2 {
+    margin: 8px;
+}
+
+.game-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.game-tab.active {
+    background: #a9c887;
+    box-shadow: inset 0 0 0 2px #315b38;
+}
+
+.game-panel {
+    padding: 18px;
+    background: #fffaf0;
+    border: 2px dashed #9aab78;
+    border-radius: 10px;
+}
+
+.game-panel > p {
+    font-size: 19px;
+}
+
+.game-score {
+    font-size: 21px;
+    color: #71865b;
+}
+
+.game-result {
+    min-height: 25px;
+    font-size: 21px;
+    color: #a17b72;
+}
+
+.heart-arena {
+    position: relative;
+    height: 260px;
+    margin: 15px 0;
+    overflow: hidden;
+    background: #e8edcf;
+    border: 2px solid #9aab78;
+    border-radius: 10px;
+}
+
+#heartHint {
+    position: absolute;
+    inset: 40% 0 auto;
+    font-size: 20px;
+}
+
+.heart-target {
+    position: absolute;
+    margin: 0;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.heart-target:hover {
+    background: transparent;
+}
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 4px;
+    font-size: 30px;
+    background: #dce8c0;
+}
+
+.memory-card.matched {
+    background: #f4d9d1;
+    opacity: 0.8;
+}
+
+#dashCanvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 15px auto;
+    background: #e8edcf;
+    border: 3px solid #315b38;
+    border-radius: 10px;
+    image-rendering: pixelated;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.dash-instructions {
+    font-size: 17px;
+    color: #8b9870;
+    letter-spacing: 1px;
+}
+
+footer {
+    grid-area: footer;
+    margin-top: 5px;
+    font-size: 19px;
+    color: #8b9870;
+}
+
+.footer-small {
+    font-size: 16px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .game-container {
+        padding: 20px 14px;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "dino"
+            "message"
+            "checkin"
+            "actions"
+            "arcadeintro"
+            "arcade"
+            "footer";
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    #mochi {
+        height: 210px;
+    }
+
+    .actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .memory-board {
+        gap: 6px;
+    }
+
+    .memory-card {
+        font-size: 25px;
+    }
+
+    .arcade {
+        padding: 12px;
+    }
+}
